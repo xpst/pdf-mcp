@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Stdio MCP server: stdout is reserved for the JSON-RPC stream, so this
-  configuration intentionally has NO ConsoleAppender. All log output goes
-  to ${logging.file.name} (default ./logs/pdf-mcp.log).
+  File-only logging. No ConsoleAppender on purpose: the server runs as a
+  long-lived background process (often under tmux/systemd) and logs to
+  ${logging.file.name} (default ./logs/pdf-mcp.log) so they can be grepped
+  without drowning the terminal it was started in.
 
-  The defaults include registers Spring Boot's conversion rules (%pid, %wEx,
-  %clr) and defines FILE_LOG_PATTERN without itself attaching any appender.
+  The included defaults register Spring Boot's conversion rules (%pid, %wEx,
+  %clr) and define FILE_LOG_PATTERN without attaching any appender.
 -->
 <configuration>
 

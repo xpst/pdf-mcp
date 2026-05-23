@@ -11,7 +11,13 @@
     NOT read and the local repository stays isolated under .m2-local/.
   -->
 
-  <localRepository>${project.basedir}/.m2-local/repository</localRepository>
+  <!--
+    NOTE: settings.xml does NOT expand ${project.basedir} (that property only
+    exists in pom.xml context). A relative path here is resolved against the
+    directory Maven was invoked from, which matches our convention of running
+    `mvn -s settings.xml ...` from the project root.
+  -->
+  <localRepository>.m2-local/repository</localRepository>
 
   <interactiveMode>false</interactiveMode>
   <offline>false</offline>
