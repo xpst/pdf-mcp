@@ -180,6 +180,7 @@ Five source files under `src/main/java/pro/xpst/pdfmcp/`:
 ```
 pdf-mcp/
 ├── README.md                          # this file
+├── LICENSE                            # GNU GPL v3
 ├── .gitignore                         # excludes target/, .m2-local/, logs/, vector-store.json, pdfs/*.pdf, .claude/, CLAUDE.md
 ├── .gitattributes
 ├── pom.xml                            # Spring Boot 3.5.14 + Spring AI 1.1.7
@@ -204,4 +205,4 @@ Not in the repo, generated at runtime: `target/` (build), `.m2-local/` (Maven re
 
 ## License
 
-Not specified.
+Licensed under the [GNU General Public License v3.0](LICENSE). Modifications and forks must remain under the same license; see `LICENSE` for the full terms.
