@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Stdio MCP server: stdout is reserved for the JSON-RPC stream, so this
+  configuration intentionally has NO ConsoleAppender. All log output goes
+  to ${logging.file.name} (default ./logs/pdf-mcp.log).
+
+  The defaults include registers Spring Boot's conversion rules (%pid, %wEx,
+  %clr) and defines FILE_LOG_PATTERN without itself attaching any appender.
+-->
+<configuration>
+
+  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+  <springProperty scope="context" name="LOG_FILE"
+                  source="logging.file.name" defaultValue="./logs/pdf-mcp.log"/>
+
+  <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${LOG_FILE}</file>
+    <encoder>
+      <pattern>${FILE_LOG_PATTERN}</pattern>
+    </encoder>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_FILE}.%d{yyyy-MM-dd}.%i.gz</fileNamePattern>
+      <maxFileSize>50MB</maxFileSize>
+      <maxHistory>7</maxHistory>
+      <totalSizeCap>500MB</totalSizeCap>
+    </rollingPolicy>
+  </appender>
+
+  <root level="INFO">
+    <appender-ref ref="FILE"/>
+  </root>
+
+  <logger name="pro.xpst.pdfmcp" level="INFO"/>
+
+</configuration>

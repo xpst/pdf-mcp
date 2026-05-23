@@ -1,0 +1,30 @@
+# Build output
+target/
+*.jar
+
+# Project-local Maven repo (created by `mvn -s settings.xml ...`)
+.m2-local/
+
+# Runtime artefacts
+logs/
+vector-store.json
+
+# Source PDFs are distributed out-of-band, not via git
+# (binaries don't belong in the repo; some hosts reject files >100 MB anyway).
+# Drop your own PDFs into pdfs/ locally — pdfs/.gitkeep preserves the folder.
+pdfs/*.pdf
+
+# Claude Code artefacts — kept local, not committed.
+.claude/
+.claude.json
+.claude.json.backup
+CLAUDE.md
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+/${project.basedir}/
