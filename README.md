@@ -93,6 +93,34 @@ claude mcp remove pdf-mcp -s project    # or -s user, wherever it was
 
 Now every Claude Code session in every project talks to the same JVM — one ingest, one in-memory copy, sub-second `search_knowledge_base` calls. Ask things like *"What does the spec say about retry semantics? Use search_knowledge_base."* and the model will call the tool and answer from the returned snippets.
 
+#### `mcp.json` form for other clients
+
+`claude mcp add` just writes a JSON entry under the hood; the same shape works for any MCP-aware client that reads an `mcp.json` / `mcpServers` config — no auth or special headers required:
+
+```json
+{
+  "mcpServers": {
+    "pdf-mcp": {
+      "type": "http",
+      "url": "http://localhost:8080/mcp"
+    }
+  }
+}
+```
+
+Drop that block into the appropriate file for your client:
+
+| Client | Config file |
+|---|---|
+| Claude Code (project scope) | `.mcp.json` at the repo root — commit it if the whole team should auto-pick it up |
+| Claude Code (user scope) | `~/.claude.json` (or just use the CLI command above) |
+| Claude Desktop (macOS) | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+| Claude Desktop (Windows) | `%APPDATA%\Claude\claude_desktop_config.json` |
+| Cursor | `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per project) |
+| Other MCP-aware clients | look for their equivalent `mcpServers` / `servers` block |
+
+Restart the client after editing the file. If you ever serve the JVM from a different host, change `localhost` to that host's name — and put something authenticated in front of it; see "Limitations" below, the endpoint trusts every caller.
+
 ---
 
 ## Configuration
